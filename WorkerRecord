@@ -1,0 +1,147 @@
+import java.util.Scanner;
+import java.util.HashMap;
+
+class WorkerRecord {
+    private int workerId;
+    private String workerName;
+    private float wage;
+
+    WorkerRecord(int workerId, String workerName, float wage) {
+        this.workerId = workerId;
+        this.workerName = workerName;
+        this.wage = wage;
+    }
+
+    int getWorkerId() {
+        return workerId;
+    }
+
+    String getWorkerName() {
+        return workerName;
+    }
+
+    float getWage() {
+        return wage;
+    }
+
+    void setWorkerName(String workerName) {
+        this.workerName = workerName;
+    }
+
+    void setWage(float wage) {
+        this.wage = wage;
+    }
+
+    @Override
+    public String toString() {
+        return workerId + "\t" + workerName + "\t" + wage;
+    }
+}
+
+public class WorkerSystem {
+    public static void main(String[] args) {
+        HashMap<Integer, WorkerRecord> workerMap = new HashMap<>();
+        Scanner scanner = new Scanner(System.in);
+
+        WorkerRecord w1 = new WorkerRecord(2001, "poojitha", 120000.0f);
+        WorkerRecord w2 = new WorkerRecord(2002, "Alex", 150000.0f);
+        WorkerRecord w3 = new WorkerRecord(2003, "Ammu", 130000.0f);
+        WorkerRecord w4 = new WorkerRecord(2004, "Bhargavi", 150000.0f);
+        WorkerRecord w5 = new WorkerRecord(2005, "Adarsh", 120000.0f);
+        WorkerRecord w6 = new WorkerRecord(2006, "Manjula", 130000.0f);
+        WorkerRecord w7 = new WorkerRecord(2007, "Venakesth", 140000.0f);
+
+        workerMap.put(w1.getWorkerId(), w1);
+        workerMap.put(w2.getWorkerId(), w2);
+        workerMap.put(w3.getWorkerId(), w3);
+        workerMap.put(w4.getWorkerId(), w4);
+        workerMap.put(w5.getWorkerId(), w5);
+        workerMap.put(w6.getWorkerId(), w6);
+        workerMap.put(w7.getWorkerId(), w7);
+
+        int option = 0;
+        while (option != 7) {
+            System.out.println("Enter your option:\n1.Add\n2.View\n3.Modify\n4.Remove\n5.List All\n6.Search\n7.Exit");
+            option = scanner.nextInt();
+            switch (option) {
+                case 1 -> {
+                    System.out.println("Enter Worker ID:");
+                    int id = scanner.nextInt();
+                    scanner.nextLine();
+                    if (workerMap.containsKey(id)) {
+                        System.out.println("Worker ID already exists. Please use a different number.");
+                        break;
+                    }
+                    System.out.println("Enter Worker Name:");
+                    String name = scanner.nextLine();
+                    System.out.println("Enter Wage:");
+                    float wage = scanner.nextFloat();
+                    WorkerRecord worker = new WorkerRecord(id, name, wage);
+                    workerMap.put(worker.getWorkerId(), worker);
+                    System.out.println("Worker Added Successfully");
+                }
+                case 2 -> {
+                    System.out.println("Enter Worker ID to View:");
+                    int id = scanner.nextInt();
+                    if (workerMap.containsKey(id)) {
+                        System.out.println("ID\tName\tWage");
+                        System.out.println("-----------------------------------");
+                        System.out.println(workerMap.get(id));
+                    } else {
+                        System.out.println("Worker ID not found");
+                    }
+                }
+                case 3 -> {
+                    System.out.println("Enter Worker ID to Modify:");
+                    int id = scanner.nextInt();
+                    scanner.nextLine();
+                    if (workerMap.containsKey(id)) {
+                        WorkerRecord worker = workerMap.get(id);
+                        System.out.println("Enter New Name:");
+                        String name = scanner.nextLine();
+                        worker.setWorkerName(name);
+                        System.out.println("Enter New Wage:");
+                        float wage = scanner.nextFloat();
+                        worker.setWage(wage);
+                        System.out.println("Worker Details Updated");
+                    } else {
+                        System.out.println("Worker ID not found");
+                    }
+                }
+                case 4 -> {
+                    System.out.println("Enter Worker ID to Remove:");
+                    int id = scanner.nextInt();
+                    if (workerMap.containsKey(id)) {
+                        workerMap.remove(id);
+                        System.out.println("Worker Removed Successfully");
+                    } else {
+                        System.out.println("Worker ID not found");
+                    }
+                }
+                case 5 -> {
+                    System.out.println("Worker Details:");
+                    System.out.println("ID\tName\tWage");
+                    System.out.println("-----------------------------------");
+                    for (WorkerRecord worker : workerMap.values()) {
+                        System.out.println(worker);
+                    }
+                }
+                case 6 -> {
+                    System.out.println("Enter Worker ID to Search:");
+                    int id = scanner.nextInt();
+                    if (workerMap.containsKey(id)) {
+                        System.out.println("ID\tName\tWage");
+                        System.out.println("-----------------------------------");
+                        System.out.println(workerMap.get(id));
+                    } else {
+                        System.out.println("Worker ID not found");
+                    }
+                }
+                case 7 -> System.out.println("Exiting...");
+                default -> System.out.println("Invalid Option");
+            }
+        }
+
+        System.out.println("Thank you for using the Worker Management System.");
+    }
+}
